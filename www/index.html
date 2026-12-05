@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KHANI - GROUP</title>
+<style>
+:root{--bg:#121214;--s1:#1b1b1f;--s2:#25252b;--line:#33333b;--tx:#ececef;--mu:#9a9aa5;--rd:#c4495a;--rd2:#8f2f3d;--gn:#3fae7a;--r:16px;--e:cubic-bezier(.2,.8,.2,1);--t:220ms;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:15px/1.7 "Vazirmatn",Tahoma,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--rd);outline-offset:2px}
+#app{max-width:560px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+header{padding:16px 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:.5px;font-size:18px;direction:ltr}
+.brand b{color:var(--rd)}
+.date{text-align:left;font-size:13px;color:var(--mu);line-height:1.5;border:1px solid var(--line);background:var(--s1);border-radius:12px;padding:4px 12px;min-height:44px;transition:border-color var(--t),transform 120ms}.date:hover{border-color:#4a4a55}.date:active{transform:scale(.97)}
+.date strong{display:block;color:var(--tx);font-size:15px}
+main{flex:1;overflow-y:auto;padding:4px 16px 24px;scrollbar-width:thin}
+.view{animation:in var(--t) var(--e)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+nav{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:0 12px calc(12px + env(safe-area-inset-bottom,0px));padding:4px;border-radius:999px;background:rgba(40,40,48,.55);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+nav .ind{position:absolute;top:4px;bottom:4px;right:4px;width:calc((100% - 8px)/4);border-radius:999px;background:linear-gradient(180deg,#d2566a,var(--rd2));box-shadow:0 4px 16px rgba(196,73,90,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:transform 480ms cubic-bezier(.34,1.3,.5,1)}
+nav button{position:relative;z-index:1;min-height:48px;border-radius:999px;color:var(--mu);font-size:12.5px;transition:color var(--t),transform 120ms}
+nav button[aria-selected=true]{color:#fff;font-weight:700}
+nav button:active{transform:scale(.96)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card.owner{border-color:var(--rd2);background:linear-gradient(135deg,#241a1d,var(--s1) 60%)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.name{font-weight:700;font-size:16px}
+.tag{font-size:11.5px;background:var(--rd2);color:#fff;border-radius:999px;padding:0 10px;margin-inline-start:8px}
+.mu{color:var(--mu);font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;background:var(--s2);border:1px solid var(--line);transition:transform 120ms,background var(--t),border-color var(--t),opacity var(--t)}
+.btn:hover{border-color:#4a4a55}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.pri{background:var(--rd);border-color:var(--rd);color:#fff;font-weight:700}
+.btn.pri:hover{background:#d2566a}
+.btn.ghost{background:none}
+.btn.danger{color:#ff8a98}
+.seg .btn.on-p{background:rgba(63,174,122,.18);border-color:var(--gn);color:#7fe0b2}
+.seg .btn.on-a{background:rgba(196,73,90,.2);border-color:var(--rd);color:#ff9aa8}
+.hrs{display:flex;align-items:center;gap:12px;margin-top:12px;overflow:hidden;animation:in var(--t) var(--e)}
+input{background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px;width:100%;transition:border-color var(--t)}
+input:focus{border-color:var(--rd);outline:none}
+.hrs input{width:88px;text-align:center}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+.sum{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px}
+.sum b{font-size:15px}
+.big{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid.d{grid-template-columns:repeat(7,1fr)}.grid .btn{padding:0}
+.ban{border-color:var(--rd2);background:linear-gradient(135deg,#2a1a1e,var(--s1))}
+.back.mid{align-items:center;padding:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(0,0,0,.45)}.back.mid .sheet{border-radius:24px;max-width:420px;animation:pop 280ms var(--e)}@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.page{position:fixed;inset:0;z-index:25;background:var(--bg);display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding-top:env(safe-area-inset-top,0px);animation:slide 300ms var(--e)}@keyframes slide{from{transform:translateX(-32px);opacity:0}to{transform:none;opacity:1}}
+.ph{display:flex;align-items:center;gap:8px;padding:8px 12px}.pb{flex:1;overflow-y:auto;padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.list{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}.li{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 16px;border-bottom:1px solid var(--line);text-align:start;transition:background var(--t)}.li:last-child{border:0}button.li:active{background:var(--s2)}
+.pill{padding:2px 12px;border-radius:999px;font-size:12px;background:var(--s2);color:var(--mu)}.pill.g{background:rgba(63,174,122,.2);color:#7fe0b2}.pill.r{background:rgba(196,73,90,.22);color:#ff9aa8}
+.lnk{color:#ff9aa8;font-weight:700;min-height:44px;padding:0 4px}.chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--mu);font-size:12.5px;transition:border-color var(--t),color var(--t)}.chip.on{border-color:var(--gn);color:#7fe0b2}
+.big .btn{min-height:48px}
+h2{font-size:17px;margin:8px 0 12px}
+.empty{text-align:center;padding:40px 16px;color:var(--mu)}
+.empty strong{display:block;color:var(--tx);font-size:16px;margin-bottom:4px}
+.ic{min-width:44px;min-height:44px;border-radius:12px;color:var(--mu);transition:background var(--t),color var(--t),transform 120ms}
+.ic:hover{background:var(--s2);color:var(--tx)}
+.ic:active{transform:scale(.92)}
+.ic:disabled{opacity:.25;pointer-events:none}
+.hist{display:grid;gap:8px}
+.h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--s2);font-size:13.5px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:8px;background:var(--gn)}
+.dot.a{background:var(--rd)}.dot.h{background:var(--mu)}.dot.s{background:#d9b44a}
+.back{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:40;animation:fade var(--t) var(--e)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-width:560px;max-height:88%;overflow-y:auto;background:var(--s1);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:up 300ms var(--e)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.toast{position:fixed;inset-inline:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:center;z-index:50;animation:up 300ms var(--e)}
+.view .stag>*{animation:in 360ms var(--e) both}
+.view .stag>*:nth-child(2){animation-delay:60ms}.view .stag>*:nth-child(3){animation-delay:120ms}.view .stag>*:nth-child(4){animation-delay:180ms}
+.lock{position:fixed;inset:0;z-index:45;background:radial-gradient(120% 80% at 50% 0%,#2a1a1e,var(--bg) 60%);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade 300ms var(--e)}.lock.out{opacity:0;transition:opacity 300ms;pointer-events:none}
+.lk{width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}.lk input{text-align:center;letter-spacing:2px}
+.dots{display:flex;gap:12px;direction:ltr;margin:16px 0}.dots i{position:relative;width:30px;height:48px;border-bottom:2px solid var(--line);text-align:center;font:normal 36px/64px sans-serif;color:var(--rd);transition:border-color var(--t);animation:in 360ms var(--e) both}.dots i.on{border-color:var(--rd)}.dots i::before,.dots i::after{position:absolute;inset:0;display:none}.dots i.on::before{display:block;content:attr(data-d);color:var(--tx);animation:kick 650ms var(--e) forwards}.dots i.on::after{display:block;content:"*";animation:hit 650ms var(--e) forwards}
+@keyframes hit{0%{transform:translateY(-80px);opacity:0}35%{transform:translateY(0);opacity:1}45%{transform:scale(1.3)}60%,100%{transform:none;opacity:1}}
+@keyframes kick{0%,35%{transform:none;opacity:1}100%{transform:translate(8px,56px) rotate(28deg);opacity:0}}
+.keys{display:grid;grid-template-columns:repeat(3,72px);gap:16px;justify-content:center;direction:ltr}.key{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:24px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform 120ms,background var(--t)}.key:active{transform:scale(.9);background:rgba(196,73,90,.35)}
+.lfoot{display:flex;gap:12px;align-items:center;min-height:44px}.faint{width:44px;height:44px;color:var(--mu);opacity:.18;font-size:20px}
+.shake{animation:shake 400ms}@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.note{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));inset-inline:12px;max-width:520px;margin:0 auto;z-index:35;display:flex;align-items:center;gap:8px;background:rgba(40,40,48,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--rd2);border-radius:16px;padding:8px 12px;animation:drop 420ms var(--e)}.note span{flex:1;font-weight:700}@keyframes drop{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">KHANI - <b>GROUP</b></div>
+    <button class="date" id="date" aria-label="انتخاب تاریخ"></button>
+  </header>
+  <main id="main"></main>
+  <nav id="nav" role="tablist"><span class="ind" id="ind"></span>
+    <button data-t="att" role="tab">حضور و غیاب</button>
+    <button data-t="mem" role="tab">اعضا</button>
+    <button data-t="acc" role="tab">حساب کتاب</button>
+    <button data-t="set" role="tab">تنظیمات</button>
+  </nav>
+</div>
+<script>
+const WORK_HOURS=11, KEY="khani-data-v1";
+const MONTHS=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const nf=n=>Math.round(n).toLocaleString("fa-IR").replace(/٬/g,"،"),yr=y=>String(y).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]),num=s=>+String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g,"");
+function size(){const b=new Blob([JSON.stringify(db)]).size,f=(n,d)=>n.toLocaleString("fa-IR",{maximumFractionDigits:d});return b<1024?f(b,0)+" بایت":b<1048576?f(b/1024,1)+" کیلوبایت":f(b/1048576,2)+" مگابایت"}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+
+/* ---------- Jalali calendar ---------- */
+function toJalali(d){
+  const gy=d.getFullYear(),gm=d.getMonth()+1,gd=d.getDate(),gdm=[0,31,59,90,120,151,181,212,243,273,304,334];
+  const gy2=gm>2?gy+1:gy;
+  let days=355666+365*gy+~~((gy2+3)/4)-~~((gy2+99)/100)+~~((gy2+399)/400)+gd+gdm[gm-1];
+  let jy=-1595+33*~~(days/12053); days%=12053;
+  jy+=4*~~(days/1461); days%=1461;
+  if(days>365){jy+=~~((days-1)/365); days=(days-1)%365}
+  const jm=days<186?1+~~(days/31):7+~~((days-186)/30);
+  const jd=1+(days<186?days%31:(days-186)%30);
+  return{y:jy,m:jm,d:jd};
+}
+const isLeap=y=>[1,5,9,13,17,22,26,30].includes(y%33);
+const monthLen=(y,m)=>m<=6?31:m<=11?30:(isLeap(y)?30:29);
+const dk=(y,m,d)=>`${y}-${m}-${d}`;
+
+/* ---------- Data ---------- */
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){try{localStorage.setItem(KEY+"-bad",localStorage.getItem(KEY))}catch(_){}}
+try{navigator.storage.persist()}catch(e){}
+if(!db||!db.members){db={members:[{id:1,name:"ارمان",wage:2000000,owner:true}],rec:{},nid:2}}
+let ver=0,st;const save=()=>{ver++;clearTimeout(st);st=setTimeout(sched,800);try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+if(!db.first){db.first=Date.now();save()}
+db.members.forEach(m=>{if(!m.wh)m.wh=[{t:db.first,w:m.wage}]});
+let cur=new Date(),J,today;
+const setDay=()=>{J=toJalali(cur);today=dk(J.y,J.m,J.d)};setDay();
+const rate=m=>m.wage/WORK_HOURS;
+function net(m,r){
+  if(!r||r.s==="h"||r.s==="a")return 0;
+  const w=r.w||m.wage;return r.f?w/2:Math.max(0,w-(r.h||0)*w/WORK_HOURS);
+}
+const recs=id=>Object.entries(db.rec[id]||{});
+const disp=n=>n>=1e6?Math.floor(n/1e4)*1e4:Math.round(n);
+const mname=mk=>{const[y,mo]=mk.split("-").map(Number);return MONTHS[mo-1]+" "+yr(y)};
+const OC={};
+function owedMonths(m){
+  const c=OC[m.id];if(c&&c.v===ver)return c.l;
+  const o={};
+  recs(m.id).forEach(([k,r])=>{const mk=k.split("-").slice(0,2).join("-");o[mk]=(o[mk]||0)+net(m,r)});
+  (db.pay||[]).forEach(p=>{if(p.mid===m.id)o[p.mk]=(o[p.mk]||0)-p.amt});
+  const l=Object.entries(o).map(([mk,v])=>({mk,v})).filter(x=>x.v>0.5).sort((a,b)=>{const[ay,am]=a.mk.split("-").map(Number),[by,bm]=b.mk.split("-").map(Number);return ay-by||am-bm});OC[m.id]={v:ver,l};return l;
+}
+const balance=m=>disp(owedMonths(m).reduce((s,x)=>s+x.v,0));
+const memberById=id=>db.members.find(m=>m.id===id);
+const ordered=all=>[...db.members].filter(m=>all||!m.off).sort((a,b)=>(b.owner?1:0)-(a.owner?1:0));
+
+/* ---------- UI helpers ---------- */
+let tab="att";
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+function sheet(html,onMount,mid){
+  const b=document.createElement("div");b.className="back"+(mid?" mid":"");
+  b.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  b.addEventListener("click",e=>{if(e.target===b)b.remove()});
+  document.body.append(b);onMount&&onMount(b);return b;
+}
+function confirmBox(msg,yes,ok){
+  sheet(`<h2>${msg}</h2><div class="acts"><button class="btn" data-x>انصراف</button><button class="btn pri" data-ok>${yes}</button></div>`,b=>{
+    b.querySelector("[data-x]").onclick=()=>b.remove();
+    b.querySelector("[data-ok]").onclick=()=>{b.remove();ok()};
+  },1);
+}
+
+/* ---------- Views ---------- */
+function banner(){
+  const s0=new Date();s0.setHours(0,0,0,0);
+  if(db.first>=s0.getTime())return"";
+  const y=toJalali(new Date(Date.now()-864e5)),k=dk(y.y,y.m,y.d);
+  if((db.hol&&db.hol[k])||!ordered().some(m=>m.wh[0].t<s0.getTime()&&!(db.rec[m.id]||{})[k]))return"";
+  return `<div class="card ban"><div class="name">📋 حضور و غیاب دیروز رو یادت رفت</div><button class="btn pri" id="yday" style="margin-top:12px;width:100%">ثبت حضور و غیاب دیروز</button></div>`;
+}
+function vAtt(){
+  const holiday=!!(db.hol&&db.hol[today]),fri=cur.getDay()===5,isNow=cur.toDateString()===new Date().toDateString();
+  let h=`<button class="btn" id="rep" style="width:100%;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center"><span>📊 گزارش روز</span><span class="mu">‹</span></button><div class="row" style="margin-bottom:12px"><button class="ic" id="prev" aria-label="روز قبل">›</button><button class="btn ghost" id="now" ${isNow?"disabled":""}>برگشت به امروز</button><button class="ic" id="next" aria-label="روز بعد">‹</button></div><div class="big"><button class="btn" id="hol">${holiday?"لغو تعطیلی":isNow?"امروز تعطیله":"این روز تعطیله"}</button></div>`;
+  if(holiday)h+=`<div class="card mu">امروز تعطیل ثبت شده؛ برای هیچ عضوی دستمزد حساب نمی‌شود.</div>`;
+  h+=(isNow?banner():"")+`<div class="stag">`;
+  ordered().forEach(m=>{
+    const r=(db.rec[m.id]||{})[today],s=r&&r.s;
+    h+=`<div class="card ${m.owner?"owner":""}" data-id="${m.id}">
+      <div class="row"><div class="name">${esc(m.name)}${m.owner?'<span class="tag">صاحب برنامه</span>':""}</div><div class="mu">${nf(m.wage)} تومان</div></div>
+      <div class="seg" ${fri?'style="grid-template-columns:repeat(3,1fr)"':""}><button class="btn ${s==="p"&&!r.f?"on-p":""}" data-s="p" ${holiday?"disabled":""}>${fri?"کل روز":"حاضر"}</button>${fri?`<button class="btn ${r&&r.f?"on-p":""}" data-s="f" ${holiday?"disabled":""}>نصف روز</button>`:""}<button class="btn ${s==="a"?"on-a":""}" data-s="a" ${holiday?"disabled":""}>غایب</button></div>
+      ${s==="p"&&!r.f?`<div class="hrs"><label style="margin:0;flex:1">چند ساعت غیبت؟</label><button class="btn pri" data-ap>اعمال</button><input type="number" min="0" max="${WORK_HOURS}" step="0.5" inputmode="decimal" value="${r.h||0}" data-h></div>`:""}
+      <div class="sum"><span class="mu">کسر امروز</span><b>${s==="a"?nf(m.wage):s==="p"?nf(r.f?0:(r.h||0)*rate(m)):"۰"}</b></div>
+      <div class="sum" style="border:0;margin:0;padding:4px 0 0"><span class="mu">موجودی</span><b>${nf(balance(m))} تومان</b></div>
+    </div>`;
+  });
+  return h+`</div>`;
+}
+function vMem(){
+  const list=ordered(1);
+  let h=`<div class="row" style="margin-bottom:16px"><h2 style="margin:8px 0">اعضا</h2><button class="btn pri" id="addTop">افزودن عضو</button></div>`;
+  if(list.length<2)h+=`<div class="empty"><strong>هنوز عضو دیگری اضافه نشده</strong>با افزودن عضو، حضور و غیاب او هم از امروز ثبت می‌شود.</div>`;
+  h+=`<div class="stag">`;
+  list.forEach((m,i)=>{
+    h+=`<div class="card ${m.owner?"owner":""}" style="${m.off?"opacity:.5":""}" data-id="${m.id}"><div class="row">
+      <button class="row" style="flex:1;text-align:start;min-height:44px" data-prof><div><div class="name">${esc(m.name)}${m.owner?'<span class="tag">صاحب برنامه</span>':""}</div><div class="mu">روزی ${nf(m.wage)} تومان</div></div></button>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="row" style="gap:0">
+        <button class="ic" data-edit aria-label="ویرایش">✎</button>
+        <button class="ic" data-mv="-1" aria-label="بالاتر" ${m.owner||i<=1?"disabled":""}>▲</button>
+        <button class="ic" data-mv="1" aria-label="پایین‌تر" ${m.owner||i===list.length-1?"disabled":""}>▼</button>
+      </div>${m.owner?"":`<button class="chip ${m.off?"on":""}" data-tg>${m.off?"فعال‌سازی":"غیرفعال"}</button>`}</div></div></div>`;
+  });
+  return h+`</div>`;
+}
+function vAcc(){
+  const mn=MONTHS[J.m-1],len=monthLen(J.y,J.m);
+  let h=`<h2>حساب کتاب ${mn} ${yr(J.y)}</h2><div class="mu" style="margin:-8px 0 12px">از ${nf(1)} تا ${nf(len)} ${mn} (${nf(len)} روز)</div><div class="stag">`;
+  ordered().forEach(m=>{
+    let off=0,days=0;
+    recs(m.id).forEach(([k,r])=>{const[y,mo]=k.split("-").map(Number);if(y===J.y&&mo===J.m&&r.s!=="h"){days++;off+=r.s==="a"?WORK_HOURS:r.f?0:(r.h||0)}});
+    const b=balance(m);
+    h+=`<div class="card ${m.owner?"owner":""}" data-id="${m.id}">
+      <div class="row"><div class="name">${esc(m.name)}</div><div class="mu">${nf(days)} روز ثبت‌شده</div></div>
+      <div class="sum"><span class="mu">مجموع ساعت غیبت</span><b>${nf(off)} ساعت</b></div>
+      <div class="sum" style="border:0;margin:0;padding:4px 0 0"><span class="mu">مبلغ قابل پرداخت</span><button class="lnk" data-months>${nf(b)} تومان ‹</button></div>
+      <div class="acts" style="grid-template-columns:1fr"><button class="btn pri" data-pay ${b?"":"disabled"}>تسویه</button></div></div>`;
+  });
+  return h+`</div>`;
+}
+function vSet(){
+  return `<div class="row" style="margin-bottom:16px"><h2 style="margin:8px 0">تنظیمات</h2><button class="btn" id="hist">تاریخچه</button></div><div class="stag">
+  <div class="card"><div class="name">استخراج دیتا اپ</div><div class="mu">همه‌ی اطلاعات در یک فایل پشتیبان ذخیره می‌شود تا برای گوشی جدید ببری.</div>
+    <label for="fn">اسم فایل (برای جستجو)</label><input id="fn" value="khani-backup">
+    <div class="acts" style="grid-template-columns:1fr"><button class="btn pri" id="exp">استخراج</button></div></div>
+  <div class="card"><div class="name">ایمپورت دیتا اپ</div><div class="mu">فایل پشتیبان قبلی را انتخاب کن تا همه‌چیز دقیقاً مثل قبل برگردد.</div>
+    <div class="acts" style="grid-template-columns:1fr"><button class="btn" id="imp">انتخاب فایل</button></div>
+    <input type="file" id="file" accept=".json,application/json" hidden></div>
+  <div class="card"><div class="name">یادآوری حضور و غیاب</div><div class="mu">برای اعلان ساعت ۸ و ۱۰ اجازه‌ی اعلان لازم است.</div><div class="acts" style="grid-template-columns:1fr"><button class="btn" id="ntf">فعال‌سازی اعلان</button></div></div>
+  <div class="card"><div class="name">رمز برنامه</div><div class="acts" style="grid-template-columns:1fr"><button class="btn" id="pin">${db.lock?"تغییر رمز":"انتخاب رمز"}</button></div></div>
+  <div class="card"><div class="row"><div class="name">حجم دیتا</div><b>${size()}</b></div></div></div>`;
+}
+const VIEWS={att:vAtt,mem:vMem,acc:vAcc,set:vSet};
+
+let lastTab;
+function render(){
+  $("#date").innerHTML=`<strong>${new Intl.DateTimeFormat("fa-IR",{weekday:"long"}).format(cur)} ${nf(J.d)} ${MONTHS[J.m-1]}</strong>${yr(J.y)} · ${nf(monthLen(J.y,J.m))} روزه`;
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
+  $("#ind").style.transform=`translateX(${-["att","mem","acc","set"].indexOf(tab)*100}%)`;
+  const main=$("#main"),y=main.scrollTop;
+  main.innerHTML=`<div class="${tab!==lastTab?"view":""}">${VIEWS[tab]()}</div>`;lastTab=tab;
+  main.scrollTop=y;
+}
+
+/* ---------- Actions ---------- */
+function addMember(){
+  sheet(`<h2>افزودن عضو</h2><label for="nm">اسم</label><input id="nm" autocomplete="off"><label for="wg">دستمزد روزانه (تومان)</label><input id="wg" inputmode="numeric" data-money autocomplete="off">
+  <div class="acts"><button class="btn" data-x>انصراف</button><button class="btn pri" data-ok>ذخیره</button></div>`,b=>{
+    b.querySelector("#nm").focus();
+    b.querySelector("[data-x]").onclick=()=>b.remove();
+    b.querySelector("[data-ok]").onclick=()=>{
+      const name=b.querySelector("#nm").value.trim(),wage=num(b.querySelector("#wg").value);
+      if(!name||!(wage>0))return toast("اسم و دستمزد را کامل وارد کن");
+      db.members.push({id:db.nid++,name,wage,wh:[{t:Date.now(),w:wage}]});save();b.remove();render();toast("عضو اضافه شد");
+    };
+  });
+}
+function histLines(id){
+  const rows=recs(id).sort((a,b)=>b[0].localeCompare(a[0],undefined,{numeric:true}));
+  const lines=rows.map(([k,r])=>{const[y,mo,d]=k.split("-").map(Number);
+    const t=r.s==="h"?"تعطیل":r.s==="a"?"غایب":r.f?"حاضر، نصف روز":(r.h?`حاضر، ${nf(r.h)} ساعت غیبت`:"حاضر، بدون غیبت");
+    return `<div class="h"><span><i class="dot ${r.s==="a"?"a":r.s==="h"?"h":""}"></i>${nf(d)} ${MONTHS[mo-1]} ${yr(y)}</span><span class="mu">${t}${r.paid?" · تسویه‌شده":""}</span></div>`}).join("");
+  return lines||'<div class="empty"><strong>تاریخچه خالی است</strong></div>';
+}
+function profile(id){
+  const m=memberById(id);if(!m)return;
+  sheet(`<div class="row"><h2 style="margin:0">${esc(m.name)}</h2><span class="mu">روزی ${nf(m.wage)} تومان</span></div>
+   <div class="sum"><span class="mu">موجودی فعلی</span><b>${nf(balance(m))} تومان</b></div>
+   
+   <div class="acts" style="grid-template-columns:1fr"><button class="btn" data-wh>تاریخچه دستمزد</button></div><div class="acts" style="margin-top:8px"><button class="btn" data-ed>ویرایش</button><button class="btn" data-x>بستن</button></div>${m.owner?"":'<button class="btn danger" data-del style="width:100%;margin-top:8px">حذف عضو</button>'}`,b=>{
+    const x=b.querySelector("[data-x]");x&&(x.onclick=()=>b.remove());
+    b.querySelector("[data-ed]").onclick=()=>{b.remove();editMember(id)};
+    b.querySelector("[data-wh]").onclick=()=>{b.remove();wageHistory(id)};
+    const d=b.querySelector("[data-del]");d&&(d.onclick=()=>{b.remove();confirmBox(`${esc(m.name)} حذف شود؟`,"حذف",()=>{db.members=db.members.filter(z=>z.id!==id);delete db.rec[id];save();render()})});
+  });
+}
+function exportData(){
+  const name=($("#fn").value.trim()||"khani-backup").replace(/[^\w\u0600-\u06FF-]+/g,"_");
+  if(FS)return nativeExport(name);
+  const blob=new Blob([JSON.stringify(db)],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name+".json";document.body.append(a);a.click();a.remove();toast("فایل پشتیبان ساخته شد");
+}
+function importData(f){
+  const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.members||!d.rec)throw 0;db=d;if(!db.first)db.first=Date.now();db.members.forEach(m=>{if(!m.wh)m.wh=[{t:db.first,w:m.wage}]});save();render();toast("اطلاعات برگشت")}catch(e){toast("این فایل پشتیبان معتبر نیست")}};
+  r.readAsText(f);
+}
+
+function editMember(id){
+  const m=memberById(id);if(!m)return;
+  sheet(`<h2>ویرایش عضو</h2><label for="nm">اسم</label><input id="nm" autocomplete="off" value="${esc(m.name)}"><label for="wg">دستمزد روزانه (تومان)</label><input id="wg" inputmode="numeric" data-money autocomplete="off" value="${nf(m.wage)}"><div class="acts"><button class="btn" data-x>انصراف</button><button class="btn pri" data-ok>ذخیره</button></div>`,b=>{
+    b.querySelector("[data-x]").onclick=()=>b.remove();
+    b.querySelector("[data-ok]").onclick=()=>{const name=b.querySelector("#nm").value.trim(),wage=num(b.querySelector("#wg").value);if(!name||!(wage>0))return toast("اسم و دستمزد را کامل وارد کن");m.name=name;if(wage!==m.wage){m.wage=wage;m.wh.push({t:Date.now(),w:wage})}save();b.remove();render();toast("ذخیره شد")};
+  });
+}
+function j2g(jy,jm,jd){
+  jy+=1595;let days=-355668+365*jy+~~(jy/33)*8+~~(((jy%33)+3)/4)+jd+(jm<7?(jm-1)*31:(jm-7)*30+186),gy=400*~~(days/146097);
+  days%=146097;if(days>36524){gy+=100*~~(--days/36524);days%=36524;if(days>=365)days++}
+  gy+=4*~~(days/1461);days%=1461;if(days>365){gy+=~~((days-1)/365);days=(days-1)%365}
+  let gd=days+1,gm=0;const s=[0,31,(gy%4==0&&gy%100!=0)||gy%400==0?29:28,31,30,31,30,31,31,30,31,30,31];
+  for(;gm<13&&gd>s[gm];gm++)gd-=s[gm];return[gy,gm,gd];
+}
+function datePicker(){
+  let y=J.y,m=J.m,mode="d";const ny=Math.min(J.y,toJalali(new Date()).y);
+  const b=sheet('<div id="dp"></div>');
+  const draw=()=>{
+    let h=`<div class="acts" style="margin:0 0 12px"><button class="btn ${mode==="y"?"pri":""}" data-k="y">سال ${yr(y)}</button><button class="btn ${mode==="m"?"pri":""}" data-k="m">ماه ${MONTHS[m-1]}</button></div>`;
+    if(mode==="y"){h+='<div class="grid">';for(let i=ny;i<=1410;i++)h+=`<button class="btn ${i===y?"pri":""}" data-yy="${i}">${yr(i)}</button>`}
+    else if(mode==="m"){h+='<div class="grid">';MONTHS.forEach((n,i)=>h+=`<button class="btn ${i+1===m?"pri":""}" data-mm="${i+1}">${n}</button>`)}
+    else{h+='<div class="grid d">';for(let d=1;d<=monthLen(y,m);d++)h+=`<button class="btn ${y===J.y&&m===J.m&&d===J.d?"pri":""}" data-dd="${d}">${nf(d)}</button>`}
+    b.querySelector("#dp").innerHTML=h+"</div>";
+  };
+  b.addEventListener("click",e=>{
+    const t=e.target.closest("button");if(!t)return;const D=t.dataset;
+    if(D.k)mode=mode===D.k?"d":D.k;
+    else if(D.yy){y=+D.yy;mode="d"}
+    else if(D.mm){m=+D.mm;mode="d"}
+    else if(D.dd){const g=j2g(y,m,+D.dd);cur=new Date(g[0],g[1]-1,g[2]);setDay();b.remove();return render()}
+    draw();
+  });
+  draw();
+}
+function notify(msg){
+  if("Notification" in window&&Notification.permission==="granted"){
+    const o={body:msg,icon:"icon-192.png",dir:"rtl",lang:"fa"};
+    if(navigator.serviceWorker&&navigator.serviceWorker.controller)return navigator.serviceWorker.ready.then(r=>r.showNotification("KHANI - GROUP",o));
+    try{new Notification("KHANI - GROUP",o);return}catch(e){}
+  }
+  toast(msg);
+}
+function remind(){
+  if(LN)return;
+  const n=new Date(),j=toJalali(n),k=dk(j.y,j.m,j.d),hr=n.getHours(),slot=hr>=10?10:hr>=8?8:0;
+  if(!slot||(db.hol&&db.hol[k]))return;
+  const act=db.members.filter(m=>!m.off),miss=act.filter(m=>!(db.rec[m.id]||{})[k]);
+  if(!miss.length)return;
+  db.nt=Object.fromEntries(Object.entries(db.nt||{}).filter(([x])=>x.startsWith(k+"-")));const key=k+"-"+slot;if(db.nt[key])return;db.nt[key]=1;save();
+  notify(miss.length===act.length?"👷 اوستا، حضور و غیاب امروز رو یادت نره":miss.length===1?`📝 اوستا، حضور و غیاب ${miss[0].name} رو یادت نره`:"📋 اوستا، یه سری از اعضا رو حضور و غیاب نکردی");
+}
+const jdate=t=>{const j=toJalali(new Date(t));return `${nf(j.d)} ${MONTHS[j.m-1]} ${yr(j.y)}`};
+function page(title,html,bind){
+  const p=document.createElement("div");p.className="page";
+  p.innerHTML=`<div class="ph"><button class="ic" data-back aria-label="بازگشت">›</button><h2 style="margin:0">${title}</h2></div><div class="pb">${html}</div>`;
+  p.querySelector("[data-back]").onclick=()=>p.remove();
+  document.body.append(p);bind&&bind(p);
+}
+const nav=(t,v,a)=>`<button class="li" ${a}><span>${t}</span><span class="mu">${v||""} ‹</span></button>`;
+function wageHistory(id){
+  const m=memberById(id),l=[...m.wh].reverse();
+  page(`تاریخچه دستمزد ${esc(m.name)}`,`<div class="list">${l.map((x,i)=>`<div class="li"><span>${jdate(x.t)}</span><b>${nf(x.w)} تومان${i?"":' <span class="tag">فعلی</span>'}</b></div>`).join("")}</div>`);
+}
+function attHistory(id){const m=memberById(id);page(esc(m.name),`<div class="hist">${histLines(id)}</div>`)}
+function payHistory(){
+  const l=(db.pay||[]).filter(p=>{const m=memberById(p.mid);return m&&!m.off}).sort((a,b)=>b.t-a.t);
+  page("تاریخچه تسویه‌ها",l.length?`<div class="list">${l.map(p=>`<div class="li"><span>${esc(memberById(p.mid).name)}<span class="mu"> · ${mname(p.mk)}</span></span><span><b>${nf(disp(p.amt))}</b> <span class="mu">${jdate(p.t)}</span></span></div>`).join("")}</div>`:'<div class="empty"><strong>هنوز تسویه‌ای ثبت نشده</strong></div>');
+}
+function memberPick(k){
+  page(k==="w"?"تاریخچه دستمزد":"تاریخچه حضور و غیاب",`<div class="list">${ordered().map(m=>nav(esc(m.name),"",`data-m="${m.id}"`)).join("")}</div>`,p=>p.addEventListener("click",e=>{const t=e.target.closest("[data-m]");if(t)(k==="w"?wageHistory:attHistory)(+t.dataset.m)}));
+}
+function historyHome(){
+  page("تاریخچه",`<div class="list">${nav("تاریخچه دستمزد","",'data-h="w"')}${nav("تاریخچه حضور و غیاب","",'data-h="a"')}${nav("تاریخچه تسویه‌ها","",'data-h="p"')}</div>`,p=>p.addEventListener("click",e=>{const t=e.target.closest("[data-h]");if(!t)return;t.dataset.h==="p"?payHistory():memberPick(t.dataset.h)}));
+}
+function pay(m,amt,mk){
+  const l=owedMonths(m).filter(x=>!mk||x.mk===mk),tot=l.reduce((s,x)=>s+x.v,0);
+  if(amt>=disp(tot))amt=tot;
+  db.pay=db.pay||[];let left=amt;
+  for(const x of l){const a=Math.min(left,x.v);if(a<=0)break;db.pay.push({id:db.nid++,mid:m.id,mk:x.mk,amt:a,t:Date.now()});left-=a}
+  save();
+}
+function payDialog(m,mk){
+  const tot=owedMonths(m).filter(x=>!mk||x.mk===mk).reduce((s,x)=>s+x.v,0);
+  sheet(`<h2>تسویه ${esc(m.name)}${mk?" · "+mname(mk):""}</h2><div class="sum" style="border:0;margin:0"><span class="mu">مبلغ قابل پرداخت</span><b>${nf(disp(tot))} تومان</b></div><label for="pa">مبلغ پرداختی (تومان)</label><input id="pa" inputmode="numeric" data-money autocomplete="off"><div class="acts"><button class="btn" data-all>کل مبلغ</button><button class="btn pri" data-ok>پرداخت</button></div><button class="btn ghost" data-x style="width:100%;margin-top:8px">انصراف</button>`,b=>{
+    b.querySelector("[data-all]").onclick=()=>{b.querySelector("#pa").value=nf(disp(tot))};
+    b.querySelector("[data-x]").onclick=()=>b.remove();
+    b.querySelector("[data-ok]").onclick=()=>{const a=num(b.querySelector("#pa").value);if(!(a>0))return toast("مبلغ را وارد کن");if(a>disp(tot))return toast("مبلغ از موجودی بیشتر است");b.remove();confirmBox(`${nf(a)} تومان به ${esc(m.name)} پرداخت شود؟`,"بله، پرداخت",()=>{pay(m,a,mk);render();toast("پرداخت ثبت شد")})};
+  },1);
+}
+function monthsSheet(m){
+  const l=owedMonths(m);
+  sheet(`<h2>${esc(m.name)}</h2><div class="list">${l.map(x=>`<div class="li"><span>${mname(x.mk)}</span><span class="row" style="gap:8px"><b>${nf(disp(x.v))}</b><button class="btn" data-pm="${x.mk}">تسویه</button></span></div>`).join("")||'<div class="li mu">موردی برای پرداخت نیست</div>'}</div>`,b=>b.addEventListener("click",e=>{const t=e.target.closest("[data-pm]");if(t){b.remove();payDialog(m,t.dataset.pm)}}));
+}
+function dayRows(){
+  const hol=!!(db.hol&&db.hol[today]),W=WORK_HOURS;
+  return ordered().map(m=>{
+    const r=(db.rec[m.id]||{})[today],h=r?(r.h||0):0,w=(r&&r.w)||m.wage,st=hol?"h":!r?"n":r.s==="a"?"a":"p";
+    const work=st==="p"?(r.f?W/2:W-h):0,abs=st==="a"?W:st==="p"&&!r.f?h:0,earn=r?net(m,r):0,ded=st==="a"?w:st==="p"&&!r.f?h*w/W:0;
+    const txt=st==="h"?"تعطیل":st==="n"?"ثبت‌نشده":st==="a"?"غایب":r.f?"نصف روز":h?`کل روز − ${nf(h)} ساعت غیبت`:"کل روز";
+    return{m,st,work,abs,earn,ded,txt};
+  });
+}
+const pill=s=>`<span class="pill ${{p:"g",a:"r"}[s]||""}">${{p:"حاضر",a:"غایب",h:"تعطیل",n:"ثبت‌نشده"}[s]}</span>`;
+function dayReport(){
+  const R=dayRows(),sum=k=>R.reduce((s,x)=>s+x[k],0),np=R.filter(x=>x.st==="p").length,na=R.filter(x=>x.st==="a").length;
+  const items=[["att","تعداد حاضر و غایب",`${nf(np)} حاضر · ${nf(na)} غایب`],["work","مجموع ساعات کارکرد",`${nf(sum("work"))} ساعت`],["abs","مجموع ساعات غیبت",`${nf(sum("abs"))} ساعت`],["earn","مجموع دستمزد روزانه",`${nf(sum("earn"))} تومان`],["ded","مجموع کسری دستمزد بابت غیبت",`${nf(sum("ded"))} تومان`],["per","جزئیات هر نفر",`${nf(R.length)} نفر`]];
+  const cell=(k,x)=>k==="att"?pill(x.st):k==="work"?x.txt:k==="abs"?`${nf(x.abs)} ساعت`:k==="earn"?`${nf(x.earn)} تومان`:`${nf(x.ded)} تومان`;
+  page(`گزارش ${nf(J.d)} ${MONTHS[J.m-1]}`,`<div class="list">${items.map(i=>nav(i[1],i[2],`data-r="${i[0]}"`)).join("")}</div>`,p=>p.addEventListener("click",e=>{
+    const t=e.target.closest("[data-r]");if(!t)return;const k=t.dataset.r,it=items.find(i=>i[0]===k);
+    if(k!=="per")return page(it[1],`<div class="list">${R.map(x=>`<div class="li"><span>${esc(x.m.name)}</span><span>${cell(k,x)}</span></div>`).join("")}</div>`);
+    page(it[1],`<div class="list">${R.map(x=>nav(esc(x.m.name),pill(x.st),`data-p="${x.m.id}"`)).join("")}</div>`,q=>q.addEventListener("click",ev=>{
+      const b=ev.target.closest("[data-p]");if(!b)return;const x=R.find(z=>z.m.id===+b.dataset.p);
+      page(esc(x.m.name),`<div class="list">${[["وضعیت",pill(x.st)],["ساعت کارکرد",x.txt],["ساعت غیبت",`${nf(x.abs)} ساعت`],["دستمزد روز",`${nf(x.earn)} تومان`],["کسری غیبت",`${nf(x.ded)} تومان`]].map(a=>`<div class="li"><span>${a[0]}</span><span>${a[1]}</span></div>`).join("")}</div>`);
+    }));
+  }));
+}
+const $l=()=>$(".lock"),lockClose=()=>{const L=$l();if(L){L.classList.add("out");setTimeout(()=>L.remove(),300)}};
+async function H(s,salt){
+  try{return[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+s)))].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(salt+s)}
+}
+const ADMIN_SALT="khani-admin",ADMIN_R="207ba4c37f882c5477b630a7413ff571cad2f8cdc6a7fc40c656d158aeac0f1c";
+let LV;
+function lockView(o){
+  let L=$l();if(!L){L=document.createElement("div");L.className="lock";document.body.append(L)}
+  L.innerHTML=`<div class="lk"><div class="brand">KHANI - <b>GROUP</b></div><h2 style="margin:8px 0 0">${o.title}</h2><div class="mu">${o.sub||""}</div>${o.text?`<input id="lt" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="abcdef" style="margin-top:16px"><button class="btn pri" id="lo" style="width:100%">تأیید</button>`:`<div class="dots">${"<i></i>".repeat(4)}</div><div class="keys">${[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(k=>k===""?"<span></span>":`<button class="key" data-k="${k}" aria-label="${k}">${k==="⌫"?k:yr(k)}</button>`).join("")}</div>`}<div class="lfoot">${o.cancel?'<button class="btn ghost" data-c>انصراف</button>':""}${o.forgot?'<button class="faint" data-f aria-label="بازیابی">·</button>':""}</div></div>`;
+  let buf="",busy=false;const dots=[...L.querySelectorAll(".dots i")],inp=L.querySelector("#lt");
+  dots.forEach((d,i)=>d.style.animationDelay=i*60+"ms");inp&&inp.focus();
+  const draw=()=>dots.forEach((d,i)=>{if(i<buf.length){d.dataset.d=yr(buf[i]);d.classList.add("on")}else d.classList.remove("on")});
+  LV={bad(msg){const t=L.querySelector(".dots")||inp;t.classList.add("shake");toast(msg);setTimeout(()=>{t.classList.remove("shake");buf="";busy=false;draw();inp&&(inp.value="")},450)}};
+  L.onclick=e=>{
+    const k=e.target.closest("[data-k]");
+    if(k){if(busy)return;const v=k.dataset.k;if(v==="⌫")buf=buf.slice(0,-1);else if(buf.length<4)buf+=v;draw();if(buf.length===4){busy=true;setTimeout(()=>o.on(buf),180)}return}
+    if(e.target.closest("[data-f]"))return lockRec();
+    if(e.target.closest("[data-c]"))return o.cancel();
+    if(e.target.closest("#lo")){const w=inp.value.trim();if(w.length<4)return LV.bad("حداقل ۴ حرف بزن");o.on(w)}
+  };
+  L.oninput=e=>{if(e.target.id==="lt")e.target.value=e.target.value.replace(/[^a-zA-Z]/g,"")};
+  L.onkeydown=e=>{if(e.key==="Enter"&&e.target.id==="lt")L.querySelector("#lo").click()};
+}
+function lockEnter(){
+  lockView({title:"رمزتو وارد کن",sub:"رمز ۴ رقمی",forgot:1,on:async p=>{(await H(p,db.lock.s))===db.lock.p?lockClose():LV.bad("رمز اشتباهه")}});
+}
+function lockSet(done,cancel){
+  lockView({title:"رمزتو انتخاب کن",sub:"۴ رقم رمز بزن",cancel,on:p=>lockView({title:"دوباره بزن",sub:"برای اطمینان همون رمز رو تکرار کن",cancel,on:q=>q===p?done(p):(LV.bad("با رمز اول فرق داره"),setTimeout(()=>lockSet(done,cancel),600))})});
+}
+function lockRec(){
+  lockView({title:"رمز مدیر",sub:"رمز مدیر برنامه (حروف انگلیسی)",text:1,cancel:lockEnter,on:async w=>{(await H(w.toLowerCase(),ADMIN_SALT))===ADMIN_R?lockSet(async p=>{db.lock.p=await H(p,db.lock.s);save();lockClose();toast("رمز جدید ذخیره شد ✅")},lockEnter):LV.bad("رمز مدیر اشتباهه")}});
+}
+function startSet(){
+  if(db.lock)return lockSet(async p=>{db.lock.p=await H(p,db.lock.s);save();lockClose();toast("رمز عوض شد ✅")},lockClose);
+  lockSet(async p=>{const s=Math.random().toString(36).slice(2);db.lock={s,p:await H(p,s)};save();lockClose();toast("رمز ذخیره شد ✅");render()},lockClose);
+}
+function setNote(){
+  const n=document.createElement("div");n.className="note";
+  n.innerHTML='<span>🔐 رمزتو انتخاب کن</span><button class="btn pri" data-go>انتخاب رمز</button><button class="ic" data-x aria-label="بستن">✕</button>';
+  document.body.append(n);
+  n.querySelector("[data-go]").onclick=()=>{n.remove();startSet()};n.querySelector("[data-x]").onclick=()=>n.remove();
+}
+const CAP=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform(),P=CAP?Capacitor.Plugins:{},LN=P.LocalNotifications,FS=P.Filesystem,SH=P.Share;
+async function sched(){
+  if(!LN)return;
+  try{
+    if((await LN.checkPermissions()).display!=="granted")return;
+    const q=await LN.getPending();if(q.notifications.length)await LN.cancel({notifications:q.notifications});
+    const now=new Date(),act=db.members.filter(m=>!m.off),list=[];
+    for(let d=0;d<14;d++){
+      const day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d),j=toJalali(day),k=dk(j.y,j.m,j.d);
+      if(db.hol&&db.hol[k])continue;
+      const miss=d?act:act.filter(m=>!(db.rec[m.id]||{})[k]);
+      if(!miss.length)continue;
+      const body=miss.length===act.length?"👷 اوستا، حضور و غیاب امروز رو یادت نره":miss.length===1?`📝 اوستا، حضور و غیاب ${miss[0].name} رو یادت نره`:"📋 اوستا، یه سری از اعضا رو حضور و غیاب نکردی";
+      [8,10].forEach((h,i)=>{const at=new Date(day.getFullYear(),day.getMonth(),day.getDate(),h);if(at>now)list.push({id:d*2+i+1,title:"KHANI - GROUP",body,schedule:{at,allowWhileIdle:true}})});
+    }
+    if(list.length)await LN.schedule({notifications:list});
+  }catch(e){}
+}
+async function nativeExport(name){
+  const data=JSON.stringify(db),f=name+".json";
+  try{await FS.writeFile({path:f,data,directory:"DOCUMENTS",encoding:"utf8"});toast("ذخیره شد: Documents/"+f)}
+  catch(e){try{const r=await FS.writeFile({path:f,data,directory:"CACHE",encoding:"utf8"});await SH.share({title:f,files:[r.uri]})}catch(_){toast("ذخیره نشد")}}
+}
+/* ---------- Events ---------- */
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;render()}};
+$("#main").addEventListener("click",e=>{
+  const t=e.target,card=t.closest("[data-id]"),id=card&&+card.dataset.id;
+  if(t.closest("#prev")||t.closest("#next")||t.closest("#now")){if(t.closest("#now"))cur=new Date();else cur.setDate(cur.getDate()+(t.closest("#next")?1:-1));setDay();return render()}
+  if(t.closest("#addTop"))return addMember();
+  if(t.closest("#hol")){const on=db.hol&&db.hol[today];return confirmBox(on?"تعطیلی این روز لغو شود؟":"مطمئنی این روز تعطیله؟ حضور و غیاب ثبت‌شده‌ی این روز پاک می‌شه.",on?"بله، لغو کن":"بله، تعطیله",()=>{if(on)delete db.hol[today];else{(db.hol=db.hol||{})[today]=true;db.members.forEach(m=>{if(db.rec[m.id])delete db.rec[m.id][today]})}save();render()})}
+  if(t.closest("#exp"))return exportData();
+  if(t.closest("#imp"))return $("#file").click();
+  const sb=t.closest("[data-s]");
+  if(sb){const m=memberById(id),R=db.rec[id]=db.rec[id]||{},o=R[today],n=sb.dataset.s==="f"?{s:"p",f:1,h:0}:{s:sb.dataset.s,h:0};if(o&&o.s===n.s&&!!o.f===!!n.f)return;n.w=m.wage;if(o&&o.paid)n.paid=true;R[today]=n;save();return render()}
+  const mv=t.closest("[data-mv]");
+  if(mv){const l=ordered(1),i=l.findIndex(m=>m.id===id),j=i+ +mv.dataset.mv;if(j>0&&j<l.length){[l[i],l[j]]=[l[j],l[i]];db.members=l;save();render()}return}
+  if(t.closest("[data-edit]"))return editMember(id);
+  if(t.closest("#rep"))return dayReport();
+  if(t.closest("#pin"))return startSet();
+  if(t.closest("#hist"))return historyHome();
+  if(t.closest("[data-pay]"))return payDialog(memberById(id));
+  if(t.closest("[data-months]"))return monthsSheet(memberById(id));
+  if(t.closest("[data-tg]")){const m=memberById(id);if(m.off){m.off=false;save();return render()}return confirmBox(`${esc(m.name)} غیرفعال شود؟ تا فعال‌سازی دوباره در هیچ‌جا دیده نمی‌شود.`,"غیرفعال کن",()=>{m.off=true;save();render()})}
+  if(t.closest("#yday")){cur=new Date(Date.now()-864e5);setDay();return render()}
+  if(t.closest("#ntf")){if(LN)return LN.requestPermissions().then(p=>{toast(p.display==="granted"?"اعلان فعال شد":"اجازه‌ی اعلان داده نشد");sched()});try{Notification.requestPermission().then(p=>toast(p==="granted"?"اعلان فعال شد":"اجازه‌ی اعلان داده نشد"))}catch(e){toast("اعلان در این مرورگر پشتیبانی نمی‌شود")}return}
+  const ap=t.closest("[data-ap]");
+  if(ap){const m=memberById(id),r=db.rec[id][today],h=Math.min(WORK_HOURS,Math.max(0,+card.querySelector("[data-h]").value||0));r.h=h;save();render();return toast(`غیبت اعمال شد: ${nf(h*rate(m))} تومان کم شد`)}
+  if(t.closest("[data-prof]"))return profile(id);
+  
+});
+$("#main").addEventListener("change",e=>{
+  if(e.target.id==="file"&&e.target.files[0]){const f=e.target.files[0];return confirmBox("اطلاعات فعلی با فایل پشتیبان جایگزین شود؟","بله، جایگزین کن",()=>importData(f))}
+
+});
+$("#date").onclick=datePicker;
+document.addEventListener("input",e=>{const t=e.target;if(t.hasAttribute&&t.hasAttribute("data-money")){const v=num(t.value);t.value=v?nf(v):""}});
+setInterval(remind,60000);
+render();remind();
+if(LN)LN.checkPermissions().then(p=>/prompt/.test(p.display)?LN.requestPermissions():0).then(sched).catch(()=>{});
+if(db.lock)lockEnter();else setNote();
+try{history.pushState({k:1},"");addEventListener("popstate",()=>{const o=[...document.querySelectorAll(".page,.back")].pop();if(o){o.remove();history.pushState({k:1},"")}})}catch(e){}
+let hid=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(db.lock&&hid&&Date.now()-hid>6e4&&!$l())lockEnter()});
+</script>
+</body>
+</html>
