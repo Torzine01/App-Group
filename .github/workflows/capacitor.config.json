@@ -1,0 +1,7 @@
+{
+  "appId": "com.karplus.app",
+  "appName": "kar plus",
+  "webDir": "www",
+  "backgroundColor": "#2b313b",
+  "android": { "allowMixedContent": false }
+}
